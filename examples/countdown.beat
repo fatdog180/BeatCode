@@ -1,0 +1,12 @@
+# Countdown loop
+let count = 4
+tempo 120
+while count > 0 {
+    print count
+    hit D don
+    wait 1
+    count = count - 1
+}
+print "GO!"
+hit K ka
+wait 1

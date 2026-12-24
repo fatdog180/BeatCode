@@ -1,0 +1,7 @@
+# Return a value, then reuse it
+fn add(x, y) { return x + y }
+fn twice(x) { return add(x, x) }
+let x = 0
+read x
+print twice(add(x, 1))
+print x

@@ -1,0 +1,24 @@
+# Drum festival | center & rim
+tempo 148
+track call {
+    hit D don
+    wait 1
+    hit D don
+    wait 1
+    hit K ka
+    wait 1
+    hit D don
+    hit K ka
+    wait 1
+}
+repeat 3 {
+    play call
+}
+hit D roll
+wait 1
+hit K ka
+wait 1
+hit D bigdon
+wait 1
+hit K clap
+wait 1

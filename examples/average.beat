@@ -1,0 +1,14 @@
+# Three scores, integer average
+let score = 0
+let total = 0
+repeat 3 {
+    read score
+    total = total + score
+}
+let avg = total / 3
+print avg
+if avg >= 60 {
+    print "PASS"
+} else {
+    print "RETRY"
+}

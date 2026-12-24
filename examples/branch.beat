@@ -1,0 +1,9 @@
+# Try 4 instead of 3
+let price = 30
+let items = 3
+let cost = price * items
+if cost >= 100 {
+    print cost - 10
+} else {
+    print cost
+}

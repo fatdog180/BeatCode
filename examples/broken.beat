@@ -1,0 +1,6 @@
+# Find the typo
+tempo 100
+hit D don
+wait 1
+hit K ak
+wait 1

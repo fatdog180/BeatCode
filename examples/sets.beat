@@ -1,0 +1,6 @@
+pattern A = {1,4,7}
+pattern B = {4,5}
+pattern chosen = A union B
+for i = 1 to 8 {
+    if i in chosen { print i }
+}

@@ -1,0 +1,17 @@
+# Prices in whole dollars, count then prices
+let n = 0
+let price = 0
+let total = 0
+read n
+while n > 0 {
+    read price
+    total = total + price
+    n = n - 1
+}
+if total >= 100 {
+    print "Discount"
+    print total * 9 / 10
+} else {
+    print "Regular"
+    print total
+}

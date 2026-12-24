@@ -1,0 +1,14 @@
+tempo 120
+track kick {
+    hit D don
+    wait 1
+}
+track rim(gap) {
+    hit K ka
+    wait gap
+}
+let a = [1,2,1,1,2,1,2,2]
+for i = 0 to len(a) - 1 {
+    if a[i] == 1 { play kick }
+    else { play rim(1) }
+}

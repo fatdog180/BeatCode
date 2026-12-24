@@ -1,0 +1,4 @@
+let x = 0
+read x
+let unused = 10 / x
+print 1

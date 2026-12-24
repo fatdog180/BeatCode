@@ -1,0 +1,7 @@
+fn one() { return 1 }
+fn add(x, y) { return x + y }
+fn twice(x) { return add(x, x) }
+let x = 0
+read x
+print twice(add(x, one()))
+print x

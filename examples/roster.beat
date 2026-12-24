@@ -1,0 +1,10 @@
+# List the selected work shifts
+pattern A = {1,4,7}
+pattern B = {4,5}
+pattern chosen = A union B
+fn selected(x) { return x in chosen }
+for shift = 1 to 8 {
+    if selected(shift) {
+        print shift
+    }
+}

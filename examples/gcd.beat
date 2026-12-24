@@ -1,0 +1,15 @@
+# Two positive integers
+let a = 0
+let b = 0
+let r = 0
+let steps = 0
+read a
+read b
+while b != 0 {
+    r = a - a / b * b
+    a = b
+    b = r
+    steps = steps + 1
+}
+print a
+print steps

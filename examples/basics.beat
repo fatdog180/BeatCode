@@ -1,0 +1,8 @@
+# Multiplication comes first
+let x = 0
+read x
+print x + 2 * 3
+print (x + 2) * 3
+x = x - 1
+print x / 3
+print -7 / 3

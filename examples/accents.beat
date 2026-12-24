@@ -1,0 +1,16 @@
+# Move 4 to 5. Listen to K.
+pattern backbeat = {1,4,7}
+tempo 120
+track pulse(gap) {
+    hit D don
+    wait gap
+}
+let beat = 1
+repeat 8 {
+    if beat in backbeat {
+        hit K ka
+        print beat
+    }
+    play pulse(1)
+    beat = beat + 1
+}

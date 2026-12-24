@@ -1,0 +1,11 @@
+# Which of eight shifts are staffed?
+pattern staffed = {1,4,7}
+let shift = 0
+repeat 3 {
+    read shift
+    if shift in staffed {
+        print "On duty"
+    } else {
+        print "Off duty"
+    }
+}

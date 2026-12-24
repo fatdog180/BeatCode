@@ -1,0 +1,16 @@
+# Our band | record four voices
+tempo 100
+track chorus {
+    hit D take1
+    wait 1
+    hit K take2
+    wait 1
+    hit D take3
+    wait 1
+    hit D take1
+    hit K take4
+    wait 1
+}
+repeat 2 {
+    play chorus
+}

@@ -1,0 +1,2 @@
+fn discount(x) { return x * 9 / 10 }
+print discount(120)

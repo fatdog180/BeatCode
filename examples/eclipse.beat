@@ -1,0 +1,6 @@
+tempo 96
+repeat 4 {
+    hit D don
+    hit K ka
+    wait 2
+}

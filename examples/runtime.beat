@@ -1,0 +1,4 @@
+fn discount(x) { return x * 9 / 10 }
+let total = 0
+read total
+print discount(total)

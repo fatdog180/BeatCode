@@ -1,0 +1,11 @@
+let n = 0
+read n
+let left = n
+while left > 0 { left = left - 1 }
+print left
+let sum = 0
+for i = 1 to n { sum = sum + i }
+print sum
+let power = 1
+repeat n { power = power * 2 }
+print power

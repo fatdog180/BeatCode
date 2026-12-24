@@ -1,0 +1,12 @@
+let points = 0
+let notes = 0
+let misses = 0
+read points
+read notes
+read misses
+let score = points / notes
+if score < 60 { print "sad" }
+else {
+    if misses == 0 { print "fullcombo" }
+    else { print "bigdon" }
+}

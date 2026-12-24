@@ -1,0 +1,16 @@
+# F(0) = 0, F(1) = 1
+let n = 0
+read n
+let a = 0
+let b = 1
+let next = 0
+if n < 0 {
+    print "Invalid"
+} else {
+    repeat n {
+        next = a + b
+        a = b
+        b = next
+    }
+    print a
+}

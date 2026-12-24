@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BeatCode • 音樂編輯器</title>
+<link rel="icon" href="sigil.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="portable.js"></script>
+<script defer src="engine.js"></script>
+<script defer src="stage.js"></script>
+<script defer src="music.js"></script>
+<script defer src="locale.js"></script>
+<script defer src="flow.js"></script>
+<script defer src="main.js"></script>
+<script defer src="ending.js"></script>
+<script defer src="demo.js"></script>
+<script defer src="orchestra.js"></script>
+</head>
+<body>
+<header>
+ <div class="brand"><img src="sigil.svg" alt="">BeatCode</div>
+ <button id="openBank" type="button"><span>♫</span> <b>Sound Studio</b></button>
+ <div class="spacer"></div>
+ <select id="pack" aria-label="音色包"><option value="raw">原譜音色</option><option value="desk">教室打擊</option></select>
+ <button id="demo" aria-pressed="false">Demo</button>
+ <button id="locale" aria-label="Switch language">EN / ZH</button>
+ <button id="guide">?　玩法</button>
+ <button id="mute" aria-label="靜音">♫　音效開</button>
+ <button id="full" aria-label="切換全螢幕">⛶</button>
+</header>
+<main>
+ <aside id="rail" hidden></aside>
+ <section class="workshop panel" aria-label="程式編輯器">
+  <div class="row filebar">
+   <div><small>01　/　BEATSCRIPT</small><h1>編輯器</h1></div>
+   <div id="tour" hidden><button id="backStep" aria-label="Previous example">‹</button><select id="scene" aria-label="Demo"></select><button id="forwardStep" aria-label="Next example">›</button></div>
+   <select id="example" aria-label="選擇範例">
+    <optgroup label="音效工作室"><option value="festival">鼓樂祭</option><option value="band">我們的樂團</option></optgroup>
+    <optgroup label="一般程式"><option value="basics">輸入與運算</option><option value="compare">比較與分支</option><option value="loops">三種迴圈</option><option value="functions">純函式</option><option value="arrays">一維陣列</option><option value="sets">集合</option><option value="bounds">越界檢查</option><option value="groove">陣列編曲</option>
+     <option value="fixed">常數折扣</option><option value="runtime">輸入折扣</option><option value="invoice">折扣函式</option><option value="compose">組合函式</option><option value="roster">排班集合</option><option value="trap">未使用的除法</option>
+     <option value="average" selected>成績分析</option><option value="checkout">購物結帳</option><option value="gcd">最大公因數</option>
+     <option value="fib">費氏數列</option><option value="shift">值班查詢</option>
+     <option value="branch">最佳化實驗</option>
+    </optgroup><optgroup label="節奏遊戲">
+    <option value="setlab">集合合奏</option><option value="accents">八拍挑戰</option><option value="ritual">八拍演奏</option><option value="ending">結算規則</option>
+    <option value="countdown">倒數節拍</option><option value="eclipse">雙鍵蝕月</option>
+    <option value="exam">雙鍵試音</option><option value="broken">診斷練習</option></optgroup>
+   </select>
+  </div>
+  <div id="setTools" hidden>
+    <div class="setHead"><span id="setName">A</span><select aria-label="集合運算" id="setOp"><option>union</option><option>intersect</option><option>diff</option></select><span>B</span><strong id="setValue"></strong></div>
+    <div id="setRows"></div>
+  </div>
+  <nav id="tabs" aria-label="編譯階段"></nav>
+  <div class="editor" id="editor">
+    <div id="lines" aria-hidden="true"></div>
+    <div id="highlight"></div>
+    <pre id="paint" aria-hidden="true"></pre>
+    <textarea spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" aria-label="BeatScript 原始碼" id="source" inputmode="text" wrap="off" maxlength="16000"></textarea>
+    <pre id="listing" hidden tabindex="0"></pre>
+  </div>
+  <section id="scoreCases" hidden></section>
+  <div class="bottom">
+    <label class="inputRow">輸入 <input id="inputs" maxlength="16000" autocomplete="off" placeholder="read 依序讀取，以空白分隔"></label>
+    <div class="row toolbar"><button id="flowOpen" disabled>編譯流程</button><button id="inspect" disabled>追蹤行號</button><strong id="state" role="status"></strong><button id="export" disabled>↓　匯出</button></div>
+    <div id="log"></div>
+    <button class="compile" id="compile">▶　編譯執行　<kbd>Ctrl ↵</kbd></button>
+  </div>
+ </section>
+ <section class="panel stage" id="stage" aria-label="節奏舞台">
+  <section id="console" hidden>
+    <small>02　/　PROGRAM OUTPUT</small>
+    <h2 id="consoleTitle"></h2>
+    <pre id="output" aria-live="polite" tabindex="0"></pre>
+    <button id="proof" hidden>編譯證據</button>
+    <div id="lesson"></div>
+    <div id="compare"></div>
+    <div class="row"><button id="experiment">換一組輸入</button><button id="toGame">試玩八拍挑戰　→</button></div>
+  </section>
+  <div id="beats" hidden><div id="beatGrid"></div><span id="bits"></span></div>
+  <canvas id="sky"></canvas>
+  <div id="stats" class="row">
+    <div><small>02　/　SEQUENCER</small><h2 id="songTitle">八拍演奏</h2></div>
+    <div class="meters"><div><b id="bpm">—</b>BPM</div><div><b id="notes">—</b>NOTES</div><div><b id="duration">—</b>SEC</div></div>
+  </div>
+  <div id="idle"><div id="seal">D   /   K</div><div id="ready">準備演奏</div></div>
+  <div id="hud" hidden><div id="score"></div><div id="combo"></div><div id="grade"></div></div>
+  <div id="result" hidden><small id="endMode"></small><strong id="rank"></strong><h2 id="summon"></h2><div id="accuracy"></div><div id="totals"></div>
+    <section id="decision" hidden aria-live="polite"><b id="ruleData"></b><pre id="branch"></pre></section>
+    <button id="dismiss">返回舞台</button></div>
+  <div class="stageFoot">
+    <div id="keys">
+      <button data-key="D" aria-label="D 鼓面"><kbd>D</kbd> 鼓面</button>
+      <button data-key="K" aria-label="K 鼓邊"><kbd>K</kbd> 鼓邊</button>
+    </div>
+    <div id="trace" class="row"><span id="event">等待譜面</span></div>
+    <div class="track"><div id="progress"></div></div>
+    <div class="row actions">
+     <button id="play" class="primary" disabled>▶　開始演奏</button>
+     <button id="auto" disabled>♫　自動演奏</button>
+     <button id="stop" hidden>■　停止演奏　<kbd>Esc</kbd></button>
+    </div>
+  </div>
+ </section>
+</main>
+<footer><span>BEATSCRIPT　/　STUDIO</span><span id="hint">D 敲鼓面，K 敲鼓邊。手打成績決定尾奏。</span><span>BEATCODE　1.1</span></footer>
+<dialog id="bank" aria-labelledby="bankTitle"></dialog>
+<dialog id="evidence"><button class="close" aria-label="關閉">×</button>
+ <small id="routeLabel"></small><h2 id="proofTitle"></h2>
+ <div id="proofBody"></div>
+</dialog>
+<dialog id="flow">
+ <button class="close" aria-label="關閉">×</button>
+ <small>BEATSCRIPT　 /　 COMPILER</small>
+ <h2>編譯流程</h2>
+ <div id="route"></div>
+ <div id="flowMeta" class="row"></div>
+ <section id="flowBody"></section>
+ <div class="row flowNav"><button id="prevStep">←</button><span id="flowHint"></span><button id="nextStep">→</button></div>
+</dialog>
+<dialog id="path"><button class="close" aria-label="關閉">×</button>
+ <small>COMPILER TRACE</small><h2>追蹤原始碼</h2>
+ <label>行號 <input id="lineNumber" type="number" min="1"></label>
+ <button id="firstNote">首音</button> <button id="lastNote">末音</button>
+ <div id="lineInfo"></div>
+</dialog>
+<dialog id="help">
+ <button class="close" aria-label="關閉">×</button>
+ <small>FIELD GUIDE　/　01</small>
+ <h2>從程式到音遊</h2>
+ <p>點音效工作室按鈕可試聽、新增自己的錄音和編排八拍。關閉網頁前請儲存樂團檔。Demo 中請先退出展示。</p>
+ <p>Demo 共七段，按 › 依序切換範例，另有兩題口試。離開後回到原稿，展示中的修改只保留到退出。切換到另一組前會保留本步程式和輸入。</p>
+ <p>折扣函式接收一個整數並回傳九折價。按編譯流程，逐步查看語法樹與中間碼。集合合奏的 A、B 兩列可以直接點擊，切換聯集、交集或差集後再聽一次。</p>
+ <p>先試成績分析。輸入三個整數，按「編譯執行」。每個 read 取下一個數。點原始碼一行後按「追蹤行號」，看這一行的語法樹節點、中間碼與 C。沒有 hit 時右側直接顯示輸出。</p>
+ <p>退出 Demo 後，從範例選單開啟「八拍挑戰」。金色按鈕代表 K 的拍點。先按 4，等重編完成再按 5。第 4 拍的 K 會移到第 5 拍。遮罩最右位代表第 1 拍。</p>
+ <button id="checkDevice">裝置自測</button>
+ <output id="checkReport" aria-live="polite">檢查編譯、分支、錯誤定位及音效解碼，不改動編輯內容。</output>
+ <p>選擇範例或編輯左側程式，按「編譯執行」。完成後按「開始演奏」，倒數結束，音符抵達判定線時按 <kbd>D</kbd> 或 <kbd>K</kbd>。同一拍能雙鍵齊按。也可以點擊下方按鈕。</p>
+ <p>每拍由音訊時鐘驅動，演奏失誤不會改變程式。誤差 ≤ 80 ms 得 100 分，≤ 160 ms 得 60 分，錯過得 0 分。持續按住不會連擊。自動演奏不計玩家成績。</p>
+ <p>選「結算規則」可查看計分程式，依序輸入總分、音符數和漏拍數。按<kbd>Esc</kbd> 停止演奏。</p>
+ <p>hit D don 在當前拍敲鼓面，hit K ka 敲鼓邊。wait 1 才推進一拍。tempo 只能設定一次，介於 30–300。每首最多 180 秒。</p>
+ <p>選「原譜音色」播放譜上指定的聲音。「教室打擊」改用敲桌與拍手聲，編譯結果保持不變。</p>
+ <p id="cueInfo"></p>
+ <label>輸入延遲補償 <input id="offset" type="number" min="-200" max="200" step="5" value="0"> ms</label>
+ <p>若按下時總比畫面晚，填入正值。請先在展示機試打。切換範例會載入原始範本，可先匯出版本。</p>
+</dialog>
+<dialog id="downloads"><button class="close" aria-label="關閉">×</button><small>EXPORT</small><h2>匯出編譯成果</h2><div id="links"></div></dialog>
+</body></html>

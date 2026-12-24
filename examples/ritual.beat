@@ -1,0 +1,9 @@
+# D K D K D K D K
+tempo 96
+track pair {
+    hit D don
+    wait 1
+    hit K ka
+    wait 1
+}
+repeat 4 { play pair }
