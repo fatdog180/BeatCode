@@ -1,0 +1,32 @@
+name: BeatCode checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check preinstalled tools
+        run: |
+          python --version
+          gcc --version
+          node --version
+      - name: Compare GCC builds and offline VM
+        run: python test_beat.py
+      - name: Build offline demo
+        run: python pack_demo.py
+      - name: Verify embedded scripts and assets
+        run: node check_demo.cjs
