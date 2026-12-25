@@ -94,3 +94,17 @@ node test_ui.cjs qa/offline
 ```
 
 The release was checked on Windows with Python 3.13, GCC 16.1, Node.js 24, Chrome and Edge. Other operating systems have not been verified here.
+
+## Checks and releases
+
+[Download the latest offline HTML](https://github.com/fatdog180/BeatCode/releases/latest/download/BeatCode-Offline.html) and open it in Chrome or Edge. No installer is needed.
+
+Use a short-lived branch and a pull request into main. [BeatCode checks](https://github.com/fatdog180/BeatCode/actions/workflows/verify.yml) runs on Windows for pull requests and changes to main. It compares GCC and VM results, rebuilds the offline file and checks the embedded scripts, runtime and sound references. Run the same checks locally with the following commands.
+
+```sh
+python test_beat.py
+python pack_demo.py
+node check_demo.cjs
+```
+
+Before publishing, run the optional browser tests above on the release candidate. After the main checks pass, tag the tested commit and attach the verified BeatCode-Offline.html and SHA256SUMS.txt to its GitHub Release. Publication is manual. On Windows, compare the output of `Get-FileHash .\BeatCode-Offline.html` with the checksum.
